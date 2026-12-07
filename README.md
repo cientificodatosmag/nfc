@@ -100,17 +100,21 @@ guardada**, **copia dentro del APK**. Por eso se puede corregir el número de
 ramales de un módulo sin reinstalar la app en cada teléfono, y aun así se puede
 rotular sin señal. La pantalla dice siempre de cuál de las tres salió.
 
-El maestro se regenera desde Oracle:
+El maestro sale de la capa oficial de módulos, `SDEUSR.MAESTRO_MODULOS_RIEGO_V2`
+(desde el 2026-12-07; antes, `SDEUSR.MAESTRO_MODULOS_RIEGO`):
 
 ```bash
-python tools/actualizar-maestro.py --solo-ver   # enseña el diff y no toca nada
-python tools/actualizar-maestro.py              # enseña el diff y pregunta
+python tools/actualizar-maestro.py --solo-ver   # enseña lo que entra y no toca nada
+python tools/actualizar-maestro.py              # enseña lo que entra y pregunta
 ```
 
-Nunca escribe sin mostrar antes qué entra, qué sale y qué cambia, y avisa en
-rojo si a un módulo **ya rotulado** le cambia el número de etiquetas —ramales,
-pasadas o extras—: eso deja etiquetas físicas que dicen 001..N frente a un
-maestro que espera otra cantidad, y no se arregla con un `git revert`.
+**Solo agrega.** Lo que ya está en el maestro está rotulado y entregado, y se
+queda tal cual aunque V2 diga otra cosa (V2 renumeró y partió módulos). Un código
+de V2 entra solo si nunca estuvo: ni en el maestro actual, ni en ninguna versión
+anterior de `modulos.json`, ni con eventos en el registro compartido. Esto último
+evita que un código reutilizado aparezca con avance que nadie grabó, y por eso el
+script no escribe nada si no puede consultar el registro. Los módulos que entran
+llevan `"capa": "V2"`.
 
 No hay tarea programada porque GitHub Actions no alcanza la IP interna de
 Oracle: esto se corre desde dentro de la red. El `git push` sí dispara Vercel y

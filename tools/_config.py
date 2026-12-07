@@ -10,10 +10,16 @@ La contrasena no esta ni siquiera en el archivo local: vive en el Administrador
 de Credenciales de Windows y se lee con keyring.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+
+# Servicio del llavero de Windows donde viven las llaves del registro compartido.
+# La de app la lleva tambien el APK; la de administrador no sale de aqui y de
+# Vercel.
+SERVICIO_BACKEND = "appnfc_backend"
 
 
 def _cargar(nombre):
@@ -67,6 +73,36 @@ def normalizaciones():
         "fusiones_responsable": cfg.get("fusiones_responsable", {}),
         "nunca_fusionar": [tuple(p) for p in cfg.get("nunca_fusionar", []) if len(p) == 2],
     }
+
+
+def llave_backend(nombre_var, usuario):
+    """
+    Llave del registro compartido: primero el entorno, luego el llavero.
+
+    Las dos vias hacen falta. El entorno es lo que permite correr esto con otra
+    llave sin tocar nada; el llavero es lo que evita que la comprobacion de
+    actualizar-maestro.py se salte sola porque a alguien se le olvido exportar
+    la variable, que es justo cuando no se entera de que un cambio de ramales
+    deja rotulado huerfano.
+
+    Devuelve None si no hay ninguna, en vez de cortar: quien llama sabe si la
+    llave es imprescindible o si el script puede seguir sin ella diciendolo.
+    """
+    valor = os.environ.get(nombre_var)
+    if valor:
+        return valor
+    try:
+        import keyring
+    except ImportError:
+        return None
+    return keyring.get_password(SERVICIO_BACKEND, usuario)
+
+
+def como_guardar_llave(nombre_var, usuario):
+    """Las dos formas de dejarla puesta, para decirlo igual en todos lados."""
+    return (f'Pon {nombre_var} en el entorno, o guardala una vez con:\n'
+            f'  python -c "import keyring; keyring.set_password('
+            f"'{SERVICIO_BACKEND}', '{usuario}', 'la-llave')\"")
 
 
 def abrir_oracle():

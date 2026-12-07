@@ -1,324 +1,38 @@
 {
-  "generado": "2026-09-17",
-  "fuente": "Oracle SDEUSR.MAESTRO_MODULOS_RIEGO (2026-09-17T15:32Z)",
+  "generado": "2026-12-07",
+  "fuente": "Oracle SDEUSR.MAESTRO_MODULOS_RIEGO_V2 (2026-12-07T15:58Z); solo se agregan codigos que nunca estuvieron",
   "regla": "((M.NO_RAMALES IS NOT NULL AND M.NO_RAMALES > 0) OR (REGEXP_LIKE(M.CODIGO_MODULO, '^[A-Z]{3}-(ASP|AVF|PVC)-[0-9]+$')))",
   "avisos": [
     {
-      "tipo": "otroTipoDeRiego",
-      "registros": 6,
-      "porTipo": {
-        "GRA": 5,
-        "APO": 1
+      "tipo": "agregadosDeLaCapa",
+      "capa": "V2",
+      "agregados": 49,
+      "yaEstuvieron": [
+        "CEN-PVC-001",
+        "CEN-PVC-002",
+        "CES-MNA-083",
+        "CES-PVC-009"
+      ],
+      "sinRamales": [
+        "CEN-MNA-007",
+        "CEN-MNA-021",
+        "CEN-MNA-050",
+        "OCR-MNA-041",
+        "OCR-MNA-065",
+        "OCR-MNA-066",
+        "ORC-MNA-036",
+        "ORO-MNA-029",
+        "ORO-MNA-036",
+        "ORO-MNA-037",
+        "ORO-MNA-039"
+      ],
+      "otroTipoDeRiego": {
+        "APO": 1,
+        "BGR": 5,
+        "GRA": 43,
+        "GTO": 2,
+        "SRI": 10
       }
-    },
-    {
-      "codigo": "CEN-ASP-001",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "CEN-ASP-020",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "CES-MNA-064",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "CES-MNA-066",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "OCR-MNA-038",
-      "registros": 2,
-      "columnasDistintas": [
-        "AREA_MODULO",
-        "FUENTE_AGUA",
-        "NO_HIDRANTES",
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "OOC-ASP-005",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "OOC-MNA-048",
-      "registros": 2,
-      "columnasDistintas": [
-        "AREA_MODULO",
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-001",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-002",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-003",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-004",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-005",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-006",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-007",
-      "registros": 2,
-      "columnasDistintas": [
-        "FUENTE_AGUA",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-008",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-009",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-010",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-012",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-013",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-014",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORC-ASP-015",
-      "registros": 3,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-016",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORC-ASP-023",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-001",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-002",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-003",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "NO_RAMALES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": false
-    },
-    {
-      "codigo": "ORO-ASP-006",
-      "registros": 2,
-      "columnasDistintas": [
-        "NO_HIDRANTES",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-009",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-011",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-012",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-013",
-      "registros": 2,
-      "columnasDistintas": [
-        "FUENTE_AGUA",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-014",
-      "registros": 2,
-      "columnasDistintas": [
-        "FUENTE_AGUA",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-ASP-016",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-MNA-005",
-      "registros": 2,
-      "columnasDistintas": [
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
-    },
-    {
-      "codigo": "ORO-MNA-007",
-      "registros": 2,
-      "columnasDistintas": [
-        "AREA_MODULO",
-        "FUENTE_AGUA",
-        "OBJECTID"
-      ],
-      "mismoNumeroDeRamales": true
     }
   ],
   "modulos": [
@@ -617,6 +331,21 @@
       "tipoRiego": "Aspersion",
       "fuenteAgua": "Rio",
       "duplicado": false
+    },
+    {
+      "codigo": "CEN-ASP-022",
+      "region": "CENTRAL NORTE",
+      "responsable": "Byron Estuardo Garcia Mendoza",
+      "finca": "La Corona II",
+      "codigoFinca": "359",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "CEN-ASP-023",
@@ -2902,6 +2631,96 @@
       "duplicado": false
     },
     {
+      "codigo": "CES-MNA-084",
+      "region": "CENTRAL SUR",
+      "responsable": "Enzo Gonzalo Oscal Ortiz",
+      "finca": "Oro Blanco I",
+      "codigoFinca": "816",
+      "ramales": 9,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "CES-MNA-085",
+      "region": "CENTRAL SUR",
+      "responsable": "Enzo Gonzalo Oscal Ortiz",
+      "finca": "Oro Blanco I",
+      "codigoFinca": "816",
+      "ramales": 14,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "CES-MNA-086",
+      "region": "CENTRAL SUR",
+      "responsable": "Enzo Gonzalo Oscal Ortiz",
+      "finca": "Oro Blanco I",
+      "codigoFinca": "816",
+      "ramales": 12,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "CES-MNA-089",
+      "region": "CENTRAL SUR",
+      "responsable": "Hector Armando Sigarroa Suriano",
+      "finca": "Granada",
+      "codigoFinca": "364",
+      "ramales": 14,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "CES-MNA-090",
+      "region": "CENTRAL SUR",
+      "responsable": "Otto Rene Portillo Sandoval",
+      "finca": "Malta",
+      "codigoFinca": "227",
+      "ramales": 3,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Superficial",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "CES-MNA-092",
+      "region": "CENTRAL SUR",
+      "responsable": "Otto Rene Portillo Sandoval",
+      "finca": "Retazo",
+      "codigoFinca": "206",
+      "ramales": 14,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "CES-PVC-001",
       "region": "CENTRAL SUR",
       "responsable": "",
@@ -3952,6 +3771,81 @@
       "duplicado": false
     },
     {
+      "codigo": "OCR-MNA-067",
+      "region": "OCCIDENTE",
+      "responsable": "Manuel Enrique Fuentes Garcia",
+      "finca": "Hacienda Magdalena",
+      "codigoFinca": "5020",
+      "ramales": 8,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OCR-MNA-068",
+      "region": "OCCIDENTE",
+      "responsable": "Manuel Enrique Fuentes Garcia",
+      "finca": "Rastunya II",
+      "codigoFinca": "5012",
+      "ramales": 9,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OCR-MNA-069",
+      "region": "OCCIDENTE",
+      "responsable": "Juan Pablo Porres Esquina",
+      "finca": "El Piñon",
+      "codigoFinca": "5019",
+      "ramales": 20,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OCR-MNA-070",
+      "region": "OCCIDENTE",
+      "responsable": "Miguel Angel Romeo Garcia Vasquez",
+      "finca": "San Mauricio",
+      "codigoFinca": "5005",
+      "ramales": 8,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OCR-MNA-071",
+      "region": "OCCIDENTE",
+      "responsable": "Walter Alexander Paiz Aroche",
+      "finca": "Carmen Alejos",
+      "codigoFinca": "5016",
+      "ramales": 11,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "OCR-PVC-001",
       "region": "OCCIDENTE",
       "responsable": "Juan Pablo Porres Esquina",
@@ -4022,6 +3916,36 @@
       "duplicado": false
     },
     {
+      "codigo": "OCR-PVC-006",
+      "region": "OCCIDENTE",
+      "responsable": "Manuel Enrique Fuentes Garcia",
+      "finca": "Rastunya II",
+      "codigoFinca": "5012",
+      "ramales": 6,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OCR-PVC-007",
+      "region": "OCCIDENTE",
+      "responsable": "Juan Pablo Porres Esquina",
+      "finca": "Santa Julia II",
+      "codigoFinca": "937",
+      "ramales": 9,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "OCR-PVC-008",
       "region": "OCCIDENTE",
       "responsable": "Miguel Angel Romeo Garcia Vasquez",
@@ -4034,6 +3958,21 @@
       "tipoRiego": "Pivote Central",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "OCR-PVC-009",
+      "region": "OCCIDENTE",
+      "responsable": "Juan Pablo Porres Esquina",
+      "finca": "Santa Julia",
+      "codigoFinca": "563",
+      "ramales": 12,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "OCR-PVC-010",
@@ -4174,6 +4113,21 @@
       "tipoRiego": "",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "OCR-PVC-020",
+      "region": "OCCIDENTE",
+      "responsable": "Juan Pablo Porres Esquina",
+      "finca": "El Piñon",
+      "codigoFinca": "5019",
+      "ramales": 7,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "OOC-ASP-001",
@@ -5198,6 +5152,21 @@
       "duplicado": false
     },
     {
+      "codigo": "OOC-MNA-066",
+      "region": "OCCIDENTE CENTRO",
+      "responsable": "Eddy Rolando Payes Barrientos",
+      "finca": "La Cuchilla",
+      "codigoFinca": "338",
+      "ramales": 13,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "OOC-PVC-001",
       "region": "OCCIDENTE CENTRO",
       "responsable": "Eddy Rolando Payes Barrientos",
@@ -5224,6 +5193,51 @@
       "tipoRiego": "Pivote Central",
       "fuenteAgua": "",
       "duplicado": false
+    },
+    {
+      "codigo": "OOC-PVC-003",
+      "region": "OCCIDENTE CENTRO",
+      "responsable": "Eddy Rolando Payes Barrientos",
+      "finca": "La Cuchilla",
+      "codigoFinca": "338",
+      "ramales": 8,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OOC-PVC-004",
+      "region": "OCCIDENTE CENTRO",
+      "responsable": "Eddy Rolando Payes Barrientos",
+      "finca": "Madre Vieja",
+      "codigoFinca": "349",
+      "ramales": 9,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "OOC-PVC-005",
+      "region": "OCCIDENTE CENTRO",
+      "responsable": "Eddy Rolando Payes Barrientos",
+      "finca": "La Cuchilla",
+      "codigoFinca": "338",
+      "ramales": 8,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "ORC-ASP-001",
@@ -5548,6 +5562,111 @@
       "duplicado": true
     },
     {
+      "codigo": "ORC-ASP-025",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "Laguna Blanca",
+      "codigoFinca": "237",
+      "ramales": 4,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-026",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Luis Alberto Salazar",
+      "finca": "San Marcos Viñas",
+      "codigoFinca": "514",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-027",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Luis Alberto Salazar",
+      "finca": "Los Juilines",
+      "codigoFinca": "483",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-028",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "Las Delicias",
+      "codigoFinca": "139",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-029",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "El Horizonte Estrada",
+      "codigoFinca": "147",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-030",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Luis Alberto Salazar",
+      "finca": "Santa Gregoria",
+      "codigoFinca": "484",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORC-ASP-031",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Luis Alberto Salazar",
+      "finca": "San Marcos Viñas",
+      "codigoFinca": "514",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "ORC-AVF-001",
       "region": "ORIENTE CENTRO",
       "responsable": "René Aguilar",
@@ -5588,6 +5707,21 @@
       "tipoRiego": "Avance Frontal",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "ORC-AVF-004",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "El Rosario",
+      "codigoFinca": "235",
+      "ramales": 1,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Avance Frontal",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "ORC-AVF-005",
@@ -5996,6 +6130,21 @@
       "duplicado": false
     },
     {
+      "codigo": "ORC-MNA-030",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Gaspar Tiu Esteban",
+      "finca": "Cadiz",
+      "codigoFinca": "615",
+      "ramales": 10,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "ORC-MNA-031",
       "region": "ORIENTE CENTRO",
       "responsable": "Gaspar Tiu Esteban",
@@ -6248,6 +6397,21 @@
       "duplicado": false
     },
     {
+      "codigo": "ORC-MNA-052",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "Chaparral",
+      "codigoFinca": "313",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "ORC-MNA-065",
       "region": "ORIENTE CENTRO",
       "responsable": "Gaspar Tiu Esteban",
@@ -6274,6 +6438,21 @@
       "tipoRiego": "",
       "fuenteAgua": "",
       "duplicado": false
+    },
+    {
+      "codigo": "ORC-MNA-067",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Gaspar Tiu Esteban",
+      "finca": "Santa Monica",
+      "codigoFinca": "614",
+      "ramales": 4,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "ORO-ASP-001",
@@ -6484,6 +6663,186 @@
       "tipoRiego": "Aspersion",
       "fuenteAgua": "Rio",
       "duplicado": true
+    },
+    {
+      "codigo": "ORO-ASP-018",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "Viñas",
+      "codigoFinca": "320",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-020",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "Cocales",
+      "codigoFinca": "334",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-021",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "Arizona",
+      "codigoFinca": "301",
+      "ramales": 8,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-022",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "San Francisco La Blanca",
+      "codigoFinca": "300",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-023",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Noria",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-024",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-025",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-026",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-027",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "Viñas",
+      "codigoFinca": "320",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-028",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "El Sauce",
+      "codigoFinca": "418",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-029",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "El Bosque",
+      "codigoFinca": "517",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-ASP-030",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 2,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 6,
+      "tipoRiego": "Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "ORO-MDA-001",
@@ -6766,6 +7125,21 @@
       "duplicado": false
     },
     {
+      "codigo": "ORO-MNA-021",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "Eslovaquia II",
+      "codigoFinca": "660",
+      "ramales": 25,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "ORO-MNA-022",
       "region": "ORIENTE",
       "responsable": "Santos Felix Camajá Perez",
@@ -6864,6 +7238,21 @@
       "duplicado": false
     },
     {
+      "codigo": "ORO-MNA-030",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
       "codigo": "ORO-MNA-031",
       "region": "ORIENTE",
       "responsable": "Santos Felix Camajá Perez",
@@ -6904,6 +7293,66 @@
       "tipoRiego": "Mini Aspersion",
       "fuenteAgua": "Noria",
       "duplicado": false
+    },
+    {
+      "codigo": "ORO-MNA-034",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "Viñas",
+      "codigoFinca": "320",
+      "ramales": 2,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-MNA-035",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "El Bebedero",
+      "codigoFinca": "612",
+      "ramales": 8,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-MNA-038",
+      "region": "ORIENTE",
+      "responsable": "Glenda Xiomara Mendez Ruano",
+      "finca": "Victorias Davila",
+      "codigoFinca": "940",
+      "ramales": 4,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2"
+    },
+    {
+      "codigo": "ORO-PVC-001",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "La Trinidad",
+      "codigoFinca": "302",
+      "ramales": 0,
+      "pasadas": 1,
+      "etiquetasExtra": 0,
+      "etiquetasFijas": 2,
+      "tipoRiego": "Pivote Central",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2"
     },
     {
       "codigo": "ORO-PVC-002",

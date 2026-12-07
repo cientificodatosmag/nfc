@@ -31,8 +31,11 @@ MAESTRO_MODULOS_RIEGO deberia pasar sus filas por aqui.
 Esto es un puente, no un destino
 --------------------------------
 Cada entrada sobra en cuanto alguien captura el codigo en Oracle.
-actualizar-maestro.py lo comprueba en cada corrida y avisa de cuales ya se
-pueden borrar.
+
+Desde el 2026-12-07 actualizar-maestro.py ya no las aplica: lee la capa
+MAESTRO_MODULOS_RIEGO_V2, cuyos OBJECTID son otros, y solo agrega codigos que
+nunca estuvieron. Estas tablas siguen sirviendo a los reportes de Excel, que leen
+MAESTRO_MODULOS_RIEGO.
 """
 
 # OBJECTID -> codigo asignado, para filas que Oracle tiene SIN codigo.
