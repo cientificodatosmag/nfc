@@ -60,12 +60,15 @@ mas.
 
 Que exige "actualizado"
 -----------------------
-NO_RAMALES no nulo y mayor que cero, SALVO en los tipos de cantidad fija. Los
-ramales son el unico dato del que depende cuantas etiquetas lleva un MNA, MDA o
-CAR: sin ellos no se sabe que mandar a rotular. Un ASP, AVF o PVC sin ramales
-entra con `ramales: 0` y su cantidad fija. Los que no cumplen se enumeran, y
-entran solos en la corrida en que V2 les ponga los ramales: no estan en el
-maestro, asi que siguen siendo codigos que nunca estuvieron.
+NO_RAMALES no nulo y mayor que cero, SALVO en los tipos de cantidad fija. Un
+ASP, AVF o PVC sin ramales entra con `ramales: 0` y su cantidad fija.
+
+Un MNA, MDA o CAR que V2 trae sin ramales entra con RAMALES_DE_ARRANQUE (16)
+y `"ramalesDeArranque": true`, para poder comenzar a grabarlo (decision de
+Werner, 2026-12-11: el 2026-12-07 quedaron fuera 11 MNA asi). Los 16 son un
+supuesto, no un dato de la capa: si el modulo tiene otro numero hay que
+corregirlo a mano en modulos.json, porque una vez en el maestro el script ya no
+lo toca aunque V2 le ponga ramales despues.
 
 Las tablas de tools/codigos_asignados.py no se aplican aqui: van por OBJECTID
 de la tabla vieja, que es la que siguen leyendo los reportes de Excel.
@@ -103,6 +106,12 @@ REGLA_CANTIDAD_FIJA = (
     "REGEXP_LIKE(M.CODIGO_MODULO, '^[A-Z]{3}-(" + '|'.join(TIPOS_SIN_RAMALES) + ")-[0-9]+$')"
 )
 REGLA_ENTRADA = f"(({REGLA_ACTUALIZADO}) OR ({REGLA_CANTIDAD_FIJA}))"
+
+# Ramales con que entra un modulo que se cuenta por ramal (MNA, MDA, CAR) cuando
+# V2 no le da ninguno. Sin esto no entraba y no se podia grabar; con un numero
+# supuesto entra y se graba, y el campo `ramalesDeArranque` dice cuales son para
+# corregirlos cuando se sepa el real. (Werner, 2026-12-11.)
+RAMALES_DE_ARRANQUE = 16
 
 # Los unicos que la app sabe rotular, con su (pasadas, extras, fijas). El
 # codigo lleva el tipo de riego en el segundo bloque: ORC-MNA-001 es mini
@@ -243,7 +252,7 @@ def construir(filas, cfg):
         repetidas = por_codigo[codigo]
         primera = fila_representante(repetidas)
 
-        if len(repetidas) > 1:
+        if len(repetidas) > 1 and not primera.get('ARRANQUE'):
             ramales_distintos = {int(r['NO_RAMALES'] or 0) for r in repetidas}
             difieren = sorted(c for c in primera
                               if len({texto(r[c]) for r in repetidas}) > 1)
@@ -259,7 +268,7 @@ def construir(filas, cfg):
 
         responsable = responsable_de(primera)
         pasadas, extra, fijas = TIPOS_APP[tipo_modulo(codigo)]
-        modulos.append({
+        modulo = {
             'codigo': codigo,
             'region': texto(primera['REGION']),
             'responsable': mapa_resp.get(responsable, responsable),
@@ -273,7 +282,10 @@ def construir(filas, cfg):
             'fuenteAgua': canon_agua.get(clave(texto(primera['FUENTE_AGUA'])), ''),
             'duplicado': len(repetidas) > 1,
             'capa': CAPA,
-        })
+        }
+        if primera.get('ARRANQUE'):
+            modulo['ramalesDeArranque'] = True
+        modulos.append(modulo)
 
     return modulos, avisos, informe, dudosos
 
@@ -443,7 +455,7 @@ def informar(viejos, nuevos, clases, informe, dudosos, igualados):
 
     if clases['sin_ramales']:
         print(f'\n  {len(clases["sin_ramales"])} codigo(s) nuevos sin ramales en {CAPA}: '
-              f'no entran hasta que los tengan.')
+              f'entran con {RAMALES_DE_ARRANQUE} de arranque (ramalesDeArranque).')
         print(f'    {", ".join(sorted(clases["sin_ramales"]))}')
 
     if clases['otros_tipos']:
@@ -479,7 +491,8 @@ def informar(viejos, nuevos, clases, informe, dudosos, igualados):
     if nuevos:
         print(f'\nENTRAN ({len(nuevos)})')
         for m in nuevos:
-            print(f'  + {m["codigo"]}  {m["finca"]}  ramales {m["ramales"]}  '
+            arranque = ' de arranque' if m.get('ramalesDeArranque') else ''
+            print(f'  + {m["codigo"]}  {m["finca"]}  ramales {m["ramales"]}{arranque}  '
                   f'({juego(m)} etiquetas)  ({m["responsable"]})')
     else:
         print(f'\nSin codigos nuevos en {CAPA}. El maestro ya esta al dia.')
@@ -526,8 +539,11 @@ def clasificar(filas, actuales, historial, eventos_por_modulo):
             continue
         validas = [f for f in filas_cod if int(f['ENTRA'] or 0) == 1]
         if not validas:
+            # Solo llegan aqui los que se cuentan por ramal: los de cantidad
+            # fija cumplen siempre la regla de entrada.
             clases['sin_ramales'].add(codigo)
-            continue
+            validas = [dict(f, NO_RAMALES=RAMALES_DE_ARRANQUE, ARRANQUE=1)
+                       for f in filas_cod]
         entran.extend(validas)
 
     clases['solo_maestro'] = sorted(set(actuales) - set(por_codigo))
@@ -597,7 +613,8 @@ def main():
             'capa': CAPA,
             'agregados': len(nuevos),
             'yaEstuvieron': sorted(clases['estuvieron']),
-            'sinRamales': sorted(clases['sin_ramales']),
+            'conRamalesDeArranque': {'ramales': RAMALES_DE_ARRANQUE,
+                                     'codigos': sorted(clases['sin_ramales'])},
             'otroTipoDeRiego': {t: len(c) for t, c in sorted(clases['otros_tipos'].items())},
         }],
         'modulos': modulos,

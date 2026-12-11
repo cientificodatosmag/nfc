@@ -1,31 +1,34 @@
 {
-  "generado": "2026-12-07",
-  "fuente": "Oracle SDEUSR.MAESTRO_MODULOS_RIEGO_V2 (2026-12-07T15:58Z); solo se agregan codigos que nunca estuvieron",
+  "generado": "2026-12-11",
+  "fuente": "Oracle SDEUSR.MAESTRO_MODULOS_RIEGO_V2 (2026-12-11T18:47Z); solo se agregan codigos que nunca estuvieron",
   "regla": "((M.NO_RAMALES IS NOT NULL AND M.NO_RAMALES > 0) OR (REGEXP_LIKE(M.CODIGO_MODULO, '^[A-Z]{3}-(ASP|AVF|PVC)-[0-9]+$')))",
   "avisos": [
     {
       "tipo": "agregadosDeLaCapa",
       "capa": "V2",
-      "agregados": 49,
+      "agregados": 11,
       "yaEstuvieron": [
         "CEN-PVC-001",
         "CEN-PVC-002",
         "CES-MNA-083",
         "CES-PVC-009"
       ],
-      "sinRamales": [
-        "CEN-MNA-007",
-        "CEN-MNA-021",
-        "CEN-MNA-050",
-        "OCR-MNA-041",
-        "OCR-MNA-065",
-        "OCR-MNA-066",
-        "ORC-MNA-036",
-        "ORO-MNA-029",
-        "ORO-MNA-036",
-        "ORO-MNA-037",
-        "ORO-MNA-039"
-      ],
+      "conRamalesDeArranque": {
+        "ramales": 16,
+        "codigos": [
+          "CEN-MNA-007",
+          "CEN-MNA-021",
+          "CEN-MNA-050",
+          "OCR-MNA-041",
+          "OCR-MNA-065",
+          "OCR-MNA-066",
+          "ORC-MNA-036",
+          "ORO-MNA-029",
+          "ORO-MNA-036",
+          "ORO-MNA-037",
+          "ORO-MNA-039"
+        ]
+      },
       "otroTipoDeRiego": {
         "APO": 1,
         "BGR": 5,
@@ -698,6 +701,22 @@
       "duplicado": false
     },
     {
+      "codigo": "CEN-MNA-007",
+      "region": "CENTRAL NORTE",
+      "responsable": "Eddy Leonardo Orellana Serrano",
+      "finca": "La Selva",
+      "codigoFinca": "291",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
       "codigo": "CEN-MNA-008",
       "region": "CENTRAL NORTE",
       "responsable": "Eddy Leonardo Orellana Serrano",
@@ -878,6 +897,22 @@
       "tipoRiego": "Mini Aspersion",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "CEN-MNA-021",
+      "region": "CENTRAL NORTE",
+      "responsable": "Eddy Leonardo Orellana Serrano",
+      "finca": "El Carmen G",
+      "codigoFinca": "157",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
     },
     {
       "codigo": "CEN-MNA-022",
@@ -1229,6 +1264,22 @@
       "tipoRiego": "Mini Aspersion",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "CEN-MNA-050",
+      "region": "CENTRAL NORTE",
+      "responsable": "",
+      "finca": "Luceros",
+      "codigoFinca": "372",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
     },
     {
       "codigo": "CEN-PVC-004",
@@ -3449,6 +3500,22 @@
       "duplicado": false
     },
     {
+      "codigo": "OCR-MNA-041",
+      "region": "OCCIDENTE",
+      "responsable": "Walter Alexander Paiz Aroche",
+      "finca": "Mangrullo",
+      "codigoFinca": "5002",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
       "codigo": "OCR-MNA-042",
       "region": "OCCIDENTE",
       "responsable": "Miguel Angel Romeo Garcia Vasquez",
@@ -3769,6 +3836,38 @@
       "tipoRiego": "Mini Aspersion",
       "fuenteAgua": "Pozo",
       "duplicado": false
+    },
+    {
+      "codigo": "OCR-MNA-065",
+      "region": "OCCIDENTE",
+      "responsable": "Walter Alexander Paiz Aroche",
+      "finca": "La Cuchilla II",
+      "codigoFinca": "5010",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
+      "codigo": "OCR-MNA-066",
+      "region": "OCCIDENTE",
+      "responsable": "Walter Alexander Paiz Aroche",
+      "finca": "Carmen Alejos",
+      "codigoFinca": "5016",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Pozo",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
     },
     {
       "codigo": "OCR-MNA-067",
@@ -6215,6 +6314,22 @@
       "duplicado": false
     },
     {
+      "codigo": "ORC-MNA-036",
+      "region": "ORIENTE CENTRO",
+      "responsable": "Rene Antonio Aguilar Gonzalez",
+      "finca": "Laguna Blanca",
+      "codigoFinca": "237",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
       "codigo": "ORC-MNA-037",
       "region": "ORIENTE CENTRO",
       "responsable": "René Aguilar",
@@ -7238,6 +7353,22 @@
       "duplicado": false
     },
     {
+      "codigo": "ORO-MNA-029",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "El Bosque",
+      "codigoFinca": "517",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
       "codigo": "ORO-MNA-030",
       "region": "ORIENTE",
       "responsable": "Santos Felix Camajá Perez",
@@ -7325,6 +7456,38 @@
       "capa": "V2"
     },
     {
+      "codigo": "ORO-MNA-036",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "Nueve Cerros",
+      "codigoFinca": "323",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
+      "codigo": "ORO-MNA-037",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "Nueve Cerros",
+      "codigoFinca": "323",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
+    },
+    {
       "codigo": "ORO-MNA-038",
       "region": "ORIENTE",
       "responsable": "Glenda Xiomara Mendez Ruano",
@@ -7338,6 +7501,22 @@
       "fuenteAgua": "Pozo",
       "duplicado": false,
       "capa": "V2"
+    },
+    {
+      "codigo": "ORO-MNA-039",
+      "region": "ORIENTE",
+      "responsable": "Santos Felix Camajá Perez",
+      "finca": "El Bosque",
+      "codigoFinca": "517",
+      "ramales": 16,
+      "pasadas": 2,
+      "etiquetasExtra": 4,
+      "etiquetasFijas": null,
+      "tipoRiego": "Mini Aspersion",
+      "fuenteAgua": "Rio",
+      "duplicado": false,
+      "capa": "V2",
+      "ramalesDeArranque": true
     },
     {
       "codigo": "ORO-PVC-001",

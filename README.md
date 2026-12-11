@@ -116,6 +116,11 @@ evita que un código reutilizado aparezca con avance que nadie grabó, y por eso
 script no escribe nada si no puede consultar el registro. Los módulos que entran
 llevan `"capa": "V2"`.
 
+Un MNA, MDA o CAR que V2 trae sin ramales entra con **16 ramales de arranque** y
+`"ramalesDeArranque": true`, para poder comenzar a grabarlo. Es un supuesto, no
+un dato de la capa: si el módulo tiene otro número se corrige a mano en
+`modulos.json`, porque el script ya no lo toca una vez que está en el maestro.
+
 No hay tarea programada porque GitHub Actions no alcanza la IP interna de
 Oracle: esto se corre desde dentro de la red. El `git push` sí dispara Vercel y
 la recompilación del APK, que es lo único que necesita estar en la nube.
